@@ -28,11 +28,11 @@
       <section class="glass grid w-full overflow-hidden rounded-[28px] md:grid-cols-[1.1fr_.9fr]">
         <div class="poster-surface hidden min-h-[520px] flex-col justify-between p-12 text-white md:flex">
           <div class="flex items-center gap-3"><span class="grid h-11 w-11 place-items-center rounded-2xl bg-white/15 text-lg font-bold">知</span><span class="font-semibold tracking-wide">知行 · 知识竞赛</span></div>
-          <div><p class="mb-4 text-sm text-emerald-100">初中组 · 专题训练</p><h1 class="max-w-md text-4xl font-semibold leading-tight">把每一次练习<br>变成自己的底气。</h1><p class="mt-5 max-w-sm text-sm leading-7 text-white/70">九大知识专题，循序练习，及时复盘。</p></div>
+          <div><p class="mb-4 text-sm text-emerald-100">初中组 · 知识练习</p><h1 class="max-w-md text-4xl font-semibold leading-tight">把每一次练习<br>变成自己的底气。</h1><p class="mt-5 max-w-sm text-sm leading-7 text-white/70">专题训练与版图真题，循序练习，及时复盘。</p></div>
           <p class="text-xs text-white/50">学习记录保存在本设备</p>
         </div>
         <form id="login-form" class="flex flex-col justify-center p-7 sm:p-12">
-          <div class="mb-9 md:hidden"><div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-emerald-100 font-bold text-emerald-800">知</div><p class="text-sm text-emerald-800">初中组 · 专题训练</p></div>
+          <div class="mb-9 md:hidden"><div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-emerald-100 font-bold text-emerald-800">知</div><p class="text-sm text-emerald-800">初中组 · 知识练习</p></div>
           <p class="mb-2 text-sm font-medium text-emerald-800">欢迎回来</p><h2 class="text-3xl font-semibold tracking-normal">学生登录</h2><p class="mt-3 text-sm leading-6 text-slate-500">请输入登记在册的班级和姓名。</p>
           <label for="student-class" class="mb-2 mt-8 text-sm font-medium">班级</label>
           <input id="student-class" autocomplete="organization-title" maxlength="24" required class="h-12 rounded-xl border border-slate-200 bg-white/80 px-4 text-base" placeholder="例如：701">
@@ -51,7 +51,7 @@
       <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-7">
         <button id="brand-home" class="flex items-center gap-3 text-left" aria-label="返回首页"><span class="grid h-9 w-9 place-items-center rounded-xl bg-[#1f6955] font-semibold text-white">知</span><span><strong class="block text-sm">知行</strong><small class="text-xs text-slate-500">知识竞赛练习</small></span></button>
         <nav class="flex items-center gap-1 sm:gap-2" aria-label="主导航">
-          <button data-nav="home" class="nav-btn rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-emerald-50">专题</button>
+          <button data-nav="home" class="nav-btn rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-emerald-50">训练</button>
           <button data-nav="mistakes" class="nav-btn rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-emerald-50">错题 <span id="mistake-count" class="ml-1 text-xs text-rose-600"></span></button>
           <button data-nav="records" class="nav-btn rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-emerald-50">成绩</button>
         </nav>
@@ -70,8 +70,10 @@
           <div class="px-4 sm:px-7"><p class="text-xs text-slate-500">总体正确率</p><p class="mt-2 text-2xl font-semibold tabular-nums sm:text-3xl" id="home-accuracy">--</p></div>
           <div class="px-4 sm:px-7"><p class="text-xs text-slate-500">已练专题</p><p class="mt-2 text-2xl font-semibold tabular-nums sm:text-3xl"><span id="home-categories">0</span><span class="ml-1 text-sm font-normal text-slate-500">/ 9</span></p></div>
         </section>
-        <div class="mb-4 flex items-end justify-between"><div><p class="mb-1 text-xs font-semibold tracking-wider text-slate-400">QUESTION BANK</p><h2 class="text-xl font-semibold">选择一个专题</h2></div><span id="bank-count" class="text-xs text-slate-500">题库加载中</span></div>
+        <div class="mb-4 flex items-end justify-between"><div><p class="mb-1 text-xs font-semibold tracking-wider text-slate-400">TOPIC PRACTICE</p><h2 class="text-xl font-semibold">专题训练</h2><p class="mt-1 text-sm text-slate-500">按知识主题进行针对性练习</p></div><span id="bank-count" class="text-xs text-slate-500">题库加载中</span></div>
         <div id="category-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div class="mb-4 mt-10 flex items-end justify-between"><div><p class="mb-1 text-xs font-semibold tracking-wider text-orange-700">PAST PAPERS</p><h2 class="text-xl font-semibold">版图真题</h2><p class="mt-1 text-sm text-slate-500">集中练习版图真题题库</p></div><span class="rounded-full bg-orange-50 px-3 py-1 text-xs text-orange-800">真题</span></div>
+        <div id="past-paper-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
         <div class="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-emerald-950/10 pt-5 text-xs text-slate-500"><span>练习记录仅保存在当前浏览器</span><button id="poster-home-bottom" class="text-emerald-800 underline decoration-emerald-800/30 underline-offset-4">生成打卡海报</button></div>
       </section>
 
@@ -79,7 +81,7 @@
         <div class="mb-5 flex items-center justify-between"><button id="quiz-back" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-white/70">← <span id="quiz-back-label">返回专题</span></button><span id="quiz-progress" class="text-sm tabular-nums text-slate-500"></span><button id="quiz-exit" class="rounded-lg px-3 py-2 text-sm text-slate-500 hover:bg-white/70">结束</button></div>
         <div class="mb-6 h-1.5 overflow-hidden rounded-full bg-emerald-950/10"><div id="progress-bar" class="h-full rounded-full bg-emerald-700 transition-all"></div></div>
         <article class="glass mx-auto max-w-3xl rounded-2xl p-5 sm:p-9">
-          <div class="mb-6 flex flex-wrap items-center gap-2"><span id="quiz-category" class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-900"></span><span id="question-number" class="text-xs text-slate-500"></span><span id="multi-label" class="hidden rounded-full bg-orange-100 px-3 py-1 text-xs text-orange-800">多选题</span></div>
+          <div class="mb-6 flex flex-wrap items-center gap-2"><span id="quiz-category" class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-900"></span><span id="question-number" class="text-xs text-slate-500"></span><span id="multi-label" class="hidden rounded-full bg-orange-100 px-3 py-1 text-xs text-orange-800">多选题 · 可多选</span></div>
           <h1 id="question-stem" class="mb-7 whitespace-pre-wrap text-xl font-semibold leading-8 sm:text-2xl sm:leading-9"></h1>
           <div id="options-list" class="grid gap-3"></div>
           <div id="answer-feedback" class="mt-5 hidden rounded-xl p-4 text-sm leading-7"></div>
@@ -125,6 +127,7 @@
       function save(){localStorage.setItem(storageKey(),JSON.stringify(state));renderOverview()}
       function totals(){const total=state.answers.length,correct=state.answers.filter(x=>x.correct).length;return {total,correct,rate:total?Math.round(correct/total*100):0}}
       function answersFor(q){const str=String(q.answer??"").toUpperCase();return [...new Set(str.match(/[A-Z]/g)||[])].filter(a=>q.options&&Object.hasOwn(q.options,a))}
+      function isMultiQuestion(q){return answersFor(q).length>1}
       function optionEntries(q){if(Array.isArray(q.options))return q.options.map((v,i)=>[String.fromCharCode(65+i),v]);return Object.entries(q.options||{}).filter(([k])=>/^[A-Z]$/.test(k))}
       async function init(){
         try{
@@ -141,9 +144,11 @@
       function switchView(name){document.querySelectorAll("#app-view main>.view").forEach(v=>v.classList.toggle("active",v.id===`${name}-view`));document.querySelectorAll(".nav-btn").forEach(b=>{b.classList.toggle("bg-emerald-100",b.dataset.nav===name);b.classList.toggle("text-emerald-900",b.dataset.nav===name)});window.scrollTo({top:0,behavior:"smooth"});if(name==="mistakes")renderMistakes();if(name==="records")renderRecords()}
       function categoryNames(){return [...new Set(bank.map(q=>q.category).filter(Boolean))]}
       function renderOverview(){
-        const t=totals(),names=categoryNames(),trained=new Set(state.sessions.map(s=>s.category));
+        const t=totals(),names=categoryNames(),trained=new Set(state.sessions.map(s=>s.category)),pastPaperNames=names.filter(name=>name==="版图真题"),topicNames=names.filter(name=>name!=="版图真题");
         $("home-total").textContent=t.total.toLocaleString("zh-CN");$("home-accuracy").textContent=t.total?`${t.rate}%`:"--";$("home-categories").textContent=trained.size;$("mistake-count").textContent=state.mistakes.length?`(${state.mistakes.length})`:"";
-        $("category-grid").innerHTML=names.map((name,i)=>{const count=bank.filter(q=>q.category===name).length,[bg,fg]=palette[i%palette.length];return `<button data-category="${escapeHtml(name)}" class="glass group flex min-h-28 items-center justify-between rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:shadow-xl"><span class="flex items-center gap-4"><span class="grid h-12 w-12 place-items-center rounded-2xl text-lg font-semibold" style="background:${bg};color:${fg}">${String(i+1).padStart(2,"0")}</span><span><strong class="block text-base font-semibold">${escapeHtml(name)}</strong><small class="mt-1 block text-xs text-slate-500">${count.toLocaleString("zh-CN")} 道题${trained.has(name)?" · 已练习":""}</small></span></span><span class="text-lg text-slate-400 transition group-hover:translate-x-1 group-hover:text-emerald-800" aria-hidden="true">→</span></button>`}).join("");
+        const card=(name,i,isPastPaper=false)=>{const count=bank.filter(q=>q.category===name).length,[bg,fg]=isPastPaper?["#fff0e7","#bc7041"]:palette[i%palette.length];return `<button data-category="${escapeHtml(name)}" class="glass group flex min-h-28 items-center justify-between rounded-2xl p-5 text-left transition hover:-translate-y-0.5 hover:shadow-xl"><span class="flex items-center gap-4"><span class="grid h-12 w-12 place-items-center rounded-2xl text-lg font-semibold" style="background:${bg};color:${fg}">${isPastPaper?"题":String(i+1).padStart(2,"0")}</span><span><strong class="block text-base font-semibold">${escapeHtml(name)}</strong><small class="mt-1 block text-xs text-slate-500">${count.toLocaleString("zh-CN")} 道题${trained.has(name)?" · 已练习":""}</small></span></span><span class="text-lg text-slate-400 transition group-hover:translate-x-1 group-hover:text-emerald-800" aria-hidden="true">→</span></button>`};
+        $("category-grid").innerHTML=topicNames.map((name,i)=>card(name,i)).join("");
+        $("past-paper-grid").innerHTML=pastPaperNames.map(name=>card(name,0,true)).join("");
       }
       function startQuiz(name){
         category=name;questions=bank.filter(q=>q.category===name&&q.stem&&q.options&&answersFor(q).length);if(!questions.length){showToast("这个专题没有可练习的题目");return}
@@ -151,8 +156,9 @@
       }
       function renderQuestion(){
         const q=questions[index],entries=optionEntries(q);selected.clear();answered=false;
-        $("quiz-category").textContent=category;$("question-number").textContent=`题目 ${index+1}`;$("quiz-progress").textContent=`${index+1} / ${questions.length}`;$("progress-bar").style.width=`${Math.round(index/questions.length*100)}%`;$("question-stem").textContent=q.stem;$("multi-label").classList.toggle("hidden",answersFor(q).length<2);
-        $("options-list").innerHTML=entries.map(([key,value])=>`<button class="choice flex w-full items-start gap-4 rounded-xl border border-slate-200 bg-white/70 p-4 text-left text-sm leading-6" data-option="${key}"><span class="option-key grid h-7 w-7 shrink-0 place-items-center rounded-full border border-slate-300 text-xs font-medium text-slate-500">${key}</span><span>${escapeHtml(value)}</span></button>`).join("");
+        const multi=isMultiQuestion(q);
+        $("quiz-category").textContent=category;$("question-number").textContent=`题目 ${index+1}`;$("quiz-progress").textContent=`${index+1} / ${questions.length}`;$("progress-bar").style.width=`${Math.round(index/questions.length*100)}%`;$("question-stem").textContent=q.stem;$("multi-label").classList.toggle("hidden",!multi);
+        $("options-list").innerHTML=entries.map(([key,value])=>`<button type="button" aria-pressed="false" class="choice flex w-full items-start gap-4 rounded-xl border border-slate-200 bg-white/70 p-4 text-left text-sm leading-6" data-option="${key}"><span class="option-key grid h-7 w-7 shrink-0 place-items-center ${multi?"rounded-md":"rounded-full"} border border-slate-300 text-xs font-medium text-slate-500">${key}</span><span>${escapeHtml(value)}</span></button>`).join("");
         $("answer-feedback").className="mt-5 hidden rounded-xl p-4 text-sm leading-7";$("answer-feedback").textContent="";$("answer-submit").classList.remove("hidden");$("answer-submit").disabled=true;$("answer-next").classList.add("hidden");
       }
       function submitAnswer(){
@@ -184,7 +190,7 @@
       $("logout-btn").addEventListener("click",()=>{localStorage.removeItem(SESSION_KEY);student="";studentClass="";$("app-view").classList.remove("active");$("login-view").classList.add("active");$("student-class").value="";$("student-name").value=""});
       $("brand-home").addEventListener("click",()=>switchView("home"));document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.nav)));
       $("category-grid").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(b)startQuiz(b.dataset.category)});
-      $("options-list").addEventListener("click",e=>{const b=e.target.closest("[data-option]");if(!b||answered)return;const multi=answersFor(questions[index]).length>1;if(multi){selected.has(b.dataset.option)?selected.delete(b.dataset.option):selected.add(b.dataset.option);b.classList.toggle("selected",selected.has(b.dataset.option))}else{selected.clear();selected.add(b.dataset.option);document.querySelectorAll("[data-option]").forEach(x=>x.classList.toggle("selected",x===b))}$("answer-submit").disabled=!selected.size});
+      $("options-list").addEventListener("click",e=>{const b=e.target.closest("[data-option]");if(!b||answered)return;const key=b.dataset.option;if(isMultiQuestion(questions[index])){selected.has(key)?selected.delete(key):selected.add(key);b.classList.toggle("selected",selected.has(key));b.setAttribute("aria-pressed",String(selected.has(key)))}else{selected.clear();selected.add(key);document.querySelectorAll("[data-option]").forEach(x=>{const active=x===b;x.classList.toggle("selected",active);x.setAttribute("aria-pressed",String(active))})}$("answer-submit").disabled=!selected.size});
       $("answer-submit").addEventListener("click",submitAnswer);$("answer-next").addEventListener("click",nextQuestion);$("quiz-back").addEventListener("click",()=>switchView("home"));$("quiz-exit").addEventListener("click",()=>switchView("home"));
       $("mistake-list").addEventListener("click",e=>{const b=e.target.closest("[data-remove-mistake]");if(b){state.mistakes=state.mistakes.filter(q=>String(q.id)!==b.dataset.removeMistake);save();renderMistakes()}});
       $("clear-mistakes").addEventListener("click",()=>{if(state.mistakes.length&&confirm("确定清空全部错题吗？")){state.mistakes=[];save();renderMistakes()}});
