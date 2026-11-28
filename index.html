@@ -70,6 +70,10 @@
           <div class="px-4 sm:px-7"><p class="text-xs text-slate-500">总体正确率</p><p class="mt-2 text-2xl font-semibold tabular-nums sm:text-3xl" id="home-accuracy">--</p></div>
           <div class="px-4 sm:px-7"><p class="text-xs text-slate-500">已练专题</p><p class="mt-2 text-2xl font-semibold tabular-nums sm:text-3xl"><span id="home-categories">0</span><span class="ml-1 text-sm font-normal text-slate-500">/ 9</span></p></div>
         </section>
+        <section class="mb-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-[#173f39] p-5 text-white shadow-lg shadow-emerald-950/10 sm:p-7">
+          <div><p class="mb-1 text-xs font-semibold tracking-wider text-emerald-200">COMPETITION SIMULATION</p><h2 class="text-xl font-semibold">模拟测试</h2><p class="mt-2 text-sm text-white/70">随机抽取 40 题，限时 20 分钟，体验比赛节奏。</p></div>
+          <button id="mock-start" class="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#173f39] transition hover:bg-emerald-50">开始模考 <span aria-hidden="true">→</span></button>
+        </section>
         <div class="mb-4 flex items-end justify-between"><div><p class="mb-1 text-xs font-semibold tracking-wider text-slate-400">TOPIC PRACTICE</p><h2 class="text-xl font-semibold">专题训练</h2><p class="mt-1 text-sm text-slate-500">按知识主题进行针对性练习</p></div><span id="bank-count" class="text-xs text-slate-500">题库加载中</span></div>
         <div id="category-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
         <div class="mb-4 mt-10 flex items-end justify-between"><div><p class="mb-1 text-xs font-semibold tracking-wider text-orange-700">PAST PAPERS</p><h2 class="text-xl font-semibold">版图真题</h2><p class="mt-1 text-sm text-slate-500">集中练习版图真题题库</p></div><span class="rounded-full bg-orange-50 px-3 py-1 text-xs text-orange-800">真题</span></div>
@@ -87,6 +91,37 @@
           <div id="answer-feedback" class="mt-5 hidden rounded-xl p-4 text-sm leading-7"></div>
           <div class="mt-7 flex justify-end"><button id="answer-submit" disabled class="rounded-xl bg-[#236d58] px-6 py-3 text-sm font-medium text-white shadow-md shadow-emerald-900/10 disabled:cursor-not-allowed disabled:opacity-40">提交答案</button><button id="answer-next" class="hidden rounded-xl bg-[#236d58] px-6 py-3 text-sm font-medium text-white shadow-md shadow-emerald-900/10">下一题 <span aria-hidden="true">→</span></button></div>
         </article>
+      </section>
+
+      <section id="mock-view" class="view">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div><p class="text-xs font-semibold tracking-wider text-emerald-800">COMPETITION SIMULATION</p><h1 class="mt-1 text-2xl font-semibold">模拟测试</h1></div>
+          <div class="flex items-center gap-3"><span id="mock-progress" class="text-sm tabular-nums text-slate-500"></span><span id="mock-timer" role="timer" class="rounded-xl bg-rose-50 px-4 py-2 text-lg font-semibold tabular-nums text-rose-800">20:00</span><button id="mock-exit" class="rounded-lg px-3 py-2 text-sm text-slate-500 hover:bg-white/70">退出</button></div>
+        </div>
+        <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
+          <article class="glass rounded-2xl p-5 sm:p-8">
+            <div class="mb-5 flex flex-wrap items-center gap-2"><span id="mock-category" class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-900"></span><span id="mock-question-number" class="text-xs text-slate-500"></span><span id="mock-multi-label" class="hidden rounded-full bg-orange-100 px-3 py-1 text-xs text-orange-800">多选题 · 可多选</span></div>
+            <h2 id="mock-stem" class="mb-7 whitespace-pre-wrap text-xl font-semibold leading-8"></h2>
+            <div id="mock-options" class="grid gap-3"></div>
+            <div class="mt-7 flex justify-between gap-3"><button id="mock-prev" class="rounded-xl border border-slate-200 bg-white/70 px-5 py-3 text-sm text-slate-700 disabled:cursor-not-allowed disabled:opacity-40">上一题</button><button id="mock-next" class="rounded-xl bg-[#236d58] px-5 py-3 text-sm font-medium text-white">下一题 <span aria-hidden="true">→</span></button></div>
+          </article>
+          <aside class="glass h-fit rounded-2xl p-5">
+            <div class="mb-4 flex items-center justify-between"><h2 class="font-semibold">答题卡</h2><span id="mock-answered-count" class="text-xs text-slate-500"></span></div>
+            <div id="mock-question-nav" class="grid grid-cols-5 gap-2"></div>
+            <div class="mt-5 border-t border-slate-200 pt-4"><p class="mb-3 text-xs text-slate-500">未作答题目将按答错计</p><button id="mock-submit" class="w-full rounded-xl bg-[#173f39] px-4 py-3 text-sm font-medium text-white">提交试卷</button></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="mock-result-view" class="view">
+        <div class="mb-7"><p class="mb-1 text-xs font-semibold tracking-wider text-emerald-800">SIMULATION RESULT</p><h1 class="text-3xl font-semibold">模考结果</h1><p id="mock-result-subtitle" class="mt-2 text-sm text-slate-500"></p></div>
+        <section class="glass mb-8 grid grid-cols-3 divide-x divide-emerald-950/5 rounded-2xl p-5 sm:p-7" aria-label="模考成绩">
+          <div class="px-2"><p class="text-xs text-slate-500">答对</p><strong id="mock-result-correct" class="mt-2 block text-2xl sm:text-3xl"></strong></div>
+          <div class="px-4"><p class="text-xs text-slate-500">正确率</p><strong id="mock-result-rate" class="mt-2 block text-2xl sm:text-3xl"></strong></div>
+          <div class="px-4"><p class="text-xs text-slate-500">未作答</p><strong id="mock-result-blank" class="mt-2 block text-2xl sm:text-3xl"></strong></div>
+        </section>
+        <section class="mb-8"><div class="mb-4"><p class="mb-1 text-xs font-semibold tracking-wider text-orange-700">NEXT PRACTICE</p><h2 class="text-xl font-semibold">专题复习建议</h2><p class="mt-1 text-sm text-slate-500">根据本次答错题目较多的专题排序。</p></div><div id="mock-recommendations" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div></section>
+        <div class="flex flex-wrap gap-3"><button id="mock-again" class="rounded-xl bg-[#236d58] px-5 py-3 text-sm font-medium text-white">再测一次</button><button id="mock-home" class="rounded-xl border border-slate-200 bg-white/70 px-5 py-3 text-sm text-slate-700">返回首页</button></div>
       </section>
 
       <section id="mistakes-view" class="view">
@@ -116,7 +151,8 @@
       const BANK_URL="./all_questions.json", ROSTER_URL="./students.json";
       const SESSION_KEY="zhixing_student_v1", DATA_PREFIX="zhixing_progress_v1:";
       const palette=[["#e6f3ed","#28745e"],["#fff0e7","#bc7041"],["#eaf0fb","#5876a2"],["#f4ecdf","#9c7740"],["#e5f2f1","#4e8581"],["#f1edf8","#80699a"],["#f8eceb","#a85e58"],["#e9eff4","#597a8c"],["#f0f0df","#778243"]];
-      let student="", studentClass="", bank=[], roster=[], state={answers:[],mistakes:[],sessions:[]}, category="", questions=[], index=0, selected=new Set(), answered=false, toastTimer;
+      let student="", studentClass="", bank=[], roster=[], state={answers:[],mistakes:[],sessions:[]}, category="", questions=[], index=0, selected=new Set(), answered=false, toastTimer, mockQuestions=[], mockAnswers=new Map(), mockIndex=0, mockTimer=null, mockDeadline=0, mockFinished=false;
+      const MOCK_QUESTION_COUNT=40, MOCK_DURATION_SECONDS=20*60;
       const $=id=>document.getElementById(id);
       const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
       const cleanName=s=>String(s??"").normalize("NFKC").trim().replace(/\s+/g," ").toLocaleLowerCase("zh-CN");
@@ -129,6 +165,7 @@
       function answersFor(q){const str=String(q.answer??"").toUpperCase();return [...new Set(str.match(/[A-Z]/g)||[])].filter(a=>q.options&&Object.hasOwn(q.options,a))}
       function isMultiQuestion(q){return answersFor(q).length>1}
       function optionEntries(q){if(Array.isArray(q.options))return q.options.map((v,i)=>[String.fromCharCode(65+i),v]);return Object.entries(q.options||{}).filter(([k])=>/^[A-Z]$/.test(k))}
+      function shuffled(items){const out=items.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
       async function init(){
         try{
           const [bankRes,rosterRes]=await Promise.all([fetch(BANK_URL),fetch(ROSTER_URL)]);
@@ -141,7 +178,7 @@
         }catch(err){$("login-error").textContent=`数据加载失败：${err.message}。请通过网页服务器打开，并确认数据文件已部署。`}
       }
       function openApp(){$("login-view").classList.remove("active");$("app-view").classList.add("active");$("nav-name").textContent=student;$("welcome-name").textContent=student;renderOverview();switchView("home")}
-      function switchView(name){document.querySelectorAll("#app-view main>.view").forEach(v=>v.classList.toggle("active",v.id===`${name}-view`));document.querySelectorAll(".nav-btn").forEach(b=>{b.classList.toggle("bg-emerald-100",b.dataset.nav===name);b.classList.toggle("text-emerald-900",b.dataset.nav===name)});window.scrollTo({top:0,behavior:"smooth"});if(name==="mistakes")renderMistakes();if(name==="records")renderRecords()}
+      function switchView(name){if($("mock-view").classList.contains("active")&&!mockFinished&&name!=="mock"&&name!=="mock-result"){if(!confirm("离开将结束本次模考并立即交卷，确定离开吗？"))return;finishMock("提前交卷");return}document.querySelectorAll("#app-view main>.view").forEach(v=>v.classList.toggle("active",v.id===`${name}-view`));document.querySelectorAll(".nav-btn").forEach(b=>{b.classList.toggle("bg-emerald-100",b.dataset.nav===name);b.classList.toggle("text-emerald-900",b.dataset.nav===name)});window.scrollTo({top:0,behavior:"smooth"});if(name==="mistakes")renderMistakes();if(name==="records")renderRecords()}
       function categoryNames(){return [...new Set(bank.map(q=>q.category).filter(Boolean))]}
       function renderOverview(){
         const t=totals(),names=categoryNames(),trained=new Set(state.sessions.map(s=>s.category)),pastPaperNames=names.filter(name=>name==="版图真题"),topicNames=names.filter(name=>name!=="版图真题");
@@ -153,6 +190,58 @@
       function startQuiz(name){
         category=name;questions=bank.filter(q=>q.category===name&&q.stem&&q.options&&answersFor(q).length);if(!questions.length){showToast("这个专题没有可练习的题目");return}
         questions=questions.slice().sort(()=>Math.random()-.5);index=0;state.sessions.unshift({category:name,date:new Date().toISOString()});save();switchView("quiz");renderQuestion()
+      }
+      function startMock(){
+        const pool=bank.filter(q=>q.stem&&q.options&&answersFor(q).length);
+        if(pool.length<MOCK_QUESTION_COUNT){showToast(`题库至少需要 ${MOCK_QUESTION_COUNT} 道有效题目才能开始模考`);return}
+        mockQuestions=shuffled(pool).slice(0,MOCK_QUESTION_COUNT);mockAnswers=new Map();mockIndex=0;mockFinished=false;mockDeadline=Date.now()+MOCK_DURATION_SECONDS*1000;
+        switchView("mock");renderMockQuestion();updateMockTimer();clearInterval(mockTimer);mockTimer=setInterval(updateMockTimer,250)
+      }
+      function updateMockTimer(){
+        if(mockFinished)return;
+        const remaining=Math.max(0,Math.ceil((mockDeadline-Date.now())/1000)),minutes=Math.floor(remaining/60),seconds=remaining%60;
+        $("mock-timer").textContent=`${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+        $("mock-timer").classList.toggle("animate-pulse",remaining<=60);
+        if(!remaining)finishMock("考试时间结束");
+      }
+      function renderMockQuestion(){
+        const q=mockQuestions[mockIndex],entries=optionEntries(q),answers=mockAnswers.get(mockIndex)||new Set(),multi=isMultiQuestion(q);
+        $("mock-progress").textContent=`${mockIndex+1} / ${mockQuestions.length}`;$("mock-category").textContent=q.category;$("mock-question-number").textContent=`第 ${mockIndex+1} 题`;$("mock-stem").textContent=q.stem;$("mock-multi-label").classList.toggle("hidden",!multi);
+        $("mock-options").innerHTML=entries.map(([key,value])=>`<button type="button" aria-pressed="${answers.has(key)}" data-mock-option="${key}" class="choice ${answers.has(key)?"selected":""} flex w-full items-start gap-4 rounded-xl border border-slate-200 bg-white/70 p-4 text-left text-sm leading-6"><span class="grid h-7 w-7 shrink-0 place-items-center ${multi?"rounded-md":"rounded-full"} border border-slate-300 text-xs font-medium text-slate-500">${key}</span><span>${escapeHtml(value)}</span></button>`).join("");
+        $("mock-prev").disabled=mockIndex===0;$("mock-next").textContent=mockIndex===mockQuestions.length-1?"回到第 1 题":"下一题 →";
+        updateMockNavigation()
+      }
+      function updateMockNavigation(){
+        const answeredCount=mockAnswers.size;
+        $("mock-answered-count").textContent=`已答 ${answeredCount} / ${mockQuestions.length}`;
+        $("mock-question-nav").innerHTML=mockQuestions.map((_,i)=>`<button type="button" data-mock-index="${i}" aria-label="第 ${i+1} 题${mockAnswers.has(i)?"，已作答":"，未作答"}" class="aspect-square rounded-lg border text-sm tabular-nums transition ${i===mockIndex?"border-emerald-800 bg-emerald-800 text-white":mockAnswers.has(i)?"border-emerald-200 bg-emerald-50 text-emerald-900":"border-slate-200 bg-white text-slate-500"}">${i+1}</button>`).join("")
+      }
+      function selectMockOption(key){
+        const q=mockQuestions[mockIndex],answers=new Set(mockAnswers.get(mockIndex)||[]);
+        if(isMultiQuestion(q)){answers.has(key)?answers.delete(key):answers.add(key)}else{answers.clear();answers.add(key)}
+        if(answers.size)mockAnswers.set(mockIndex,answers);else mockAnswers.delete(mockIndex);
+        renderMockQuestion()
+      }
+      function finishMock(reason="已提交"){
+        if(mockFinished)return;
+        mockFinished=true;clearInterval(mockTimer);mockTimer=null;
+        const submittedAt=new Date(),elapsedSeconds=Math.min(MOCK_DURATION_SECONDS,Math.max(0,Math.floor((MOCK_DURATION_SECONDS*1000-(mockDeadline-submittedAt.getTime()))/1000)));
+        let correctCount=0,blankCount=0;const wrongByCategory=new Map();
+        mockQuestions.forEach((q,i)=>{
+          const chosen=[...(mockAnswers.get(i)||[])].sort(),correctKeys=answersFor(q).sort(),correct=chosen.length===correctKeys.length&&chosen.every((v,j)=>v===correctKeys[j]);
+          if(!chosen.length)blankCount++;
+          if(correct)correctCount++;else{
+            wrongByCategory.set(q.category,(wrongByCategory.get(q.category)||0)+1);
+            if(!state.mistakes.some(item=>String(item.id)===String(q.id)))state.mistakes.unshift({id:q.id,category:q.category,stem:q.stem,options:q.options,answer:q.answer,explanation:q.explanation})
+          }
+          state.answers.push({id:q.id,category:q.category,correct,date:submittedAt.toISOString(),mode:"mock"});
+        });
+        state.sessions.unshift({category:"模拟测试",type:"mock",date:submittedAt.toISOString(),questionCount:mockQuestions.length,correctCount,durationSeconds:elapsedSeconds});
+        $("mock-result-subtitle").textContent=`${reason} · 用时 ${Math.floor(elapsedSeconds/60)}分${String(elapsedSeconds%60).padStart(2,"0")}秒`;
+        $("mock-result-correct").textContent=`${correctCount} / ${mockQuestions.length}`;$("mock-result-rate").textContent=`${Math.round(correctCount/mockQuestions.length*100)}%`;$("mock-result-blank").textContent=blankCount;
+        const recommendations=[...wrongByCategory].sort((a,b)=>b[1]-a[1]).slice(0,3);
+        $("mock-recommendations").innerHTML=recommendations.length?recommendations.map(([name,count])=>`<article class="glass flex items-center justify-between gap-3 rounded-xl p-4"><div class="min-w-0"><strong class="block truncate text-sm">${escapeHtml(name)}</strong><span class="mt-1 block text-xs text-slate-500">本次错 ${count} 题，建议优先复习</span></div><button data-mock-practice="${escapeHtml(name)}" class="shrink-0 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900 hover:bg-emerald-100">去练习</button></article>`).join(""):`<div class="glass rounded-xl p-5 text-sm text-emerald-900">本次全部答对，继续保持。可以选择任一专题巩固练习。</div>`;
+        save();switchView("mock-result")
       }
       function renderQuestion(){
         const q=questions[index],entries=optionEntries(q);selected.clear();answered=false;
@@ -175,7 +264,7 @@
       }
       function renderRecords(){
         const t=totals();$("record-sessions").textContent=state.sessions.length;$("record-total").textContent=t.total;$("record-accuracy").textContent=t.total?`${t.rate}%`:"--";
-        $("record-list").innerHTML=state.sessions.length?state.sessions.slice(0,100).map(s=>`<div class="flex items-center justify-between gap-4 py-4"><div><strong class="block text-sm">${escapeHtml(s.category)}</strong><time class="mt-1 block text-xs text-slate-500">${new Date(s.date).toLocaleString("zh-CN")}</time></div><span class="text-xs text-slate-500">专题练习</span></div>`).join(""):`<div class="py-10 text-center text-sm text-slate-500">完成专题练习后，成绩记录会显示在这里。</div>`
+        $("record-list").innerHTML=state.sessions.length?state.sessions.slice(0,100).map(s=>`<div class="flex items-center justify-between gap-4 py-4"><div><strong class="block text-sm">${escapeHtml(s.category)}</strong><time class="mt-1 block text-xs text-slate-500">${new Date(s.date).toLocaleString("zh-CN")}</time></div><span class="text-xs text-slate-500">${s.type==="mock"?`${s.correctCount}/${s.questionCount} 正确`:"专题练习"}</span></div>`).join(""):`<div class="py-10 text-center text-sm text-slate-500">完成专题练习后，成绩记录会显示在这里。</div>`
       }
       function todayString(){const d=new Date();return `${d.getFullYear()}年${String(d.getMonth()+1).padStart(2,"0")}月${String(d.getDate()).padStart(2,"0")}日`}
       function openPoster(){
@@ -187,8 +276,17 @@
         try{const canvas=await html2canvas($("poster-capture"),{scale:2,backgroundColor:null,useCORS:true});const a=document.createElement("a");a.download=`${student}-学习打卡.png`;a.href=canvas.toDataURL("image/png");a.click()}catch{showToast("海报生成失败，请重试")}
       }
       $("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-error").textContent="";const enteredClass=$("student-class").value.trim(),enteredName=$("student-name").value.trim();try{if(!roster.includes(await identityHash(enteredClass,enteredName))){$("login-error").textContent="名单中没有这个班级和姓名组合，请检查输入或联系老师。";return}studentClass=enteredClass;student=enteredName;localStorage.setItem(SESSION_KEY,JSON.stringify({className:studentClass,name:student}));loadStudentData();openApp()}catch{$("login-error").textContent="当前环境无法完成校验，请使用 HTTPS 网页或本地服务器访问。"}});
-      $("logout-btn").addEventListener("click",()=>{localStorage.removeItem(SESSION_KEY);student="";studentClass="";$("app-view").classList.remove("active");$("login-view").classList.add("active");$("student-class").value="";$("student-name").value=""});
+      $("logout-btn").addEventListener("click",()=>{if($("mock-view").classList.contains("active")&&!mockFinished){if(!confirm("退出登录将结束本次模考并立即交卷，确定退出吗？"))return;finishMock("提前交卷")}localStorage.removeItem(SESSION_KEY);student="";studentClass="";$("app-view").classList.remove("active");$("login-view").classList.add("active");$("student-class").value="";$("student-name").value=""});
       $("brand-home").addEventListener("click",()=>switchView("home"));document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.nav)));
+      $("mock-start").addEventListener("click",startMock);
+      $("mock-options").addEventListener("click",e=>{const b=e.target.closest("[data-mock-option]");if(b&&!mockFinished)selectMockOption(b.dataset.mockOption)});
+      $("mock-question-nav").addEventListener("click",e=>{const b=e.target.closest("[data-mock-index]");if(b&&!mockFinished){mockIndex=Number(b.dataset.mockIndex);renderMockQuestion()}});
+      $("mock-prev").addEventListener("click",()=>{if(mockIndex>0){mockIndex--;renderMockQuestion()}});
+      $("mock-next").addEventListener("click",()=>{mockIndex=mockIndex===mockQuestions.length-1?0:mockIndex+1;renderMockQuestion()});
+      $("mock-submit").addEventListener("click",()=>{const unanswered=MOCK_QUESTION_COUNT-mockAnswers.size;const prompt=unanswered?`还有 ${unanswered} 题未作答，未作答按答错计。现在提交试卷吗？`:"确认提交试卷并查看成绩吗？";if(confirm(prompt))finishMock("已提交")});
+      $("mock-exit").addEventListener("click",()=>{if(confirm("退出将结束本次模考并立即交卷，确定退出吗？"))finishMock("提前交卷")});
+      $("mock-again").addEventListener("click",startMock);$("mock-home").addEventListener("click",()=>switchView("home"));
+      $("mock-recommendations").addEventListener("click",e=>{const b=e.target.closest("[data-mock-practice]");if(b)startQuiz(b.dataset.mockPractice)});
       const openCategory=e=>{const b=e.target.closest("[data-category]");if(b)startQuiz(b.dataset.category)};
       $("category-grid").addEventListener("click",openCategory);$("past-paper-grid").addEventListener("click",openCategory);
       $("options-list").addEventListener("click",e=>{const b=e.target.closest("[data-option]");if(!b||answered)return;const key=b.dataset.option;if(isMultiQuestion(questions[index])){selected.has(key)?selected.delete(key):selected.add(key);b.classList.toggle("selected",selected.has(key));b.setAttribute("aria-pressed",String(selected.has(key)))}else{selected.clear();selected.add(key);document.querySelectorAll("[data-option]").forEach(x=>{const active=x===b;x.classList.toggle("selected",active);x.setAttribute("aria-pressed",String(active))})}$("answer-submit").disabled=!selected.size});
