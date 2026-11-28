@@ -152,7 +152,7 @@
       }
       function startQuiz(name){
         category=name;questions=bank.filter(q=>q.category===name&&q.stem&&q.options&&answersFor(q).length);if(!questions.length){showToast("这个专题没有可练习的题目");return}
-        questions=questions.slice().sort(()=>Math.random()-.5).slice(0,Math.min(10,questions.length));index=0;state.sessions.unshift({category:name,date:new Date().toISOString()});save();switchView("quiz");renderQuestion()
+        questions=questions.slice().sort(()=>Math.random()-.5);index=0;state.sessions.unshift({category:name,date:new Date().toISOString()});save();switchView("quiz");renderQuestion()
       }
       function renderQuestion(){
         const q=questions[index],entries=optionEntries(q);selected.clear();answered=false;
@@ -189,7 +189,8 @@
       $("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-error").textContent="";const enteredClass=$("student-class").value.trim(),enteredName=$("student-name").value.trim();try{if(!roster.includes(await identityHash(enteredClass,enteredName))){$("login-error").textContent="名单中没有这个班级和姓名组合，请检查输入或联系老师。";return}studentClass=enteredClass;student=enteredName;localStorage.setItem(SESSION_KEY,JSON.stringify({className:studentClass,name:student}));loadStudentData();openApp()}catch{$("login-error").textContent="当前环境无法完成校验，请使用 HTTPS 网页或本地服务器访问。"}});
       $("logout-btn").addEventListener("click",()=>{localStorage.removeItem(SESSION_KEY);student="";studentClass="";$("app-view").classList.remove("active");$("login-view").classList.add("active");$("student-class").value="";$("student-name").value=""});
       $("brand-home").addEventListener("click",()=>switchView("home"));document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.nav)));
-      $("category-grid").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(b)startQuiz(b.dataset.category)});
+      const openCategory=e=>{const b=e.target.closest("[data-category]");if(b)startQuiz(b.dataset.category)};
+      $("category-grid").addEventListener("click",openCategory);$("past-paper-grid").addEventListener("click",openCategory);
       $("options-list").addEventListener("click",e=>{const b=e.target.closest("[data-option]");if(!b||answered)return;const key=b.dataset.option;if(isMultiQuestion(questions[index])){selected.has(key)?selected.delete(key):selected.add(key);b.classList.toggle("selected",selected.has(key));b.setAttribute("aria-pressed",String(selected.has(key)))}else{selected.clear();selected.add(key);document.querySelectorAll("[data-option]").forEach(x=>{const active=x===b;x.classList.toggle("selected",active);x.setAttribute("aria-pressed",String(active))})}$("answer-submit").disabled=!selected.size});
       $("answer-submit").addEventListener("click",submitAnswer);$("answer-next").addEventListener("click",nextQuestion);$("quiz-back").addEventListener("click",()=>switchView("home"));$("quiz-exit").addEventListener("click",()=>switchView("home"));
       $("mistake-list").addEventListener("click",e=>{const b=e.target.closest("[data-remove-mistake]");if(b){state.mistakes=state.mistakes.filter(q=>String(q.id)!==b.dataset.removeMistake);save();renderMistakes()}});
